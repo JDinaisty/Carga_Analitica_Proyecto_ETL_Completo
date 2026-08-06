@@ -1,0 +1,114 @@
+﻿{
+   "CodeGenerationMode": 4,
+   "ContextClassName": "VentasOltpDBContext",
+   "ContextNamespace": null,
+   "FilterSchemas": false,
+   "IncludeConnectionString": false,
+   "IrregularWords": null,
+   "MinimumProductVersion": "2.6.1604",
+   "ModelNamespace": "",
+   "OutputContextPath": "Context",
+   "OutputPath": "Entities",
+   "PluralRules": null,
+   "PreserveCasingWithRegex": true,
+   "ProjectRootNamespace": "CargaAnalitica.Data",
+   "Schemas": null,
+   "SelectedHandlebarsLanguage": 3,
+   "SelectedToBeGenerated": 0,
+   "SingularRules": null,
+   "T4TemplatePath": null,
+   "Tables": [
+      {
+         "Name": "[dbo].[CATEGORIAS]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[CLIENTES]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[PRODUCTOS]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[VENTAS]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[VENTAS_DETALLE]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[VW_AuditoriaConsistenciaTotales]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[VW_HistorialValorClientes]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[VW_RendimientoProductos]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[VW_ResumenVentasDetallado]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[VW_VentasPorPais]",
+         "ObjectType": 3
+      },
+      {
+         "Name": "[dbo].[sp_ConsultarVentasCliente]",
+         "ObjectType": 1
+      },
+      {
+         "Name": "[dbo].[sp_InsertarVentaCabecera]",
+         "ObjectType": 1
+      },
+      {
+         "Name": "[dbo].[sp_InsertarVentaDetalle]",
+         "ObjectType": 1
+      },
+      {
+         "Name": "[dbo].[sp_RegistrarCategoria]",
+         "ObjectType": 1
+      },
+      {
+         "Name": "[dbo].[sp_RegistrarCliente]",
+         "ObjectType": 1
+      },
+      {
+         "Name": "[dbo].[sp_RegistrarProducto]",
+         "ObjectType": 1
+      }
+   ],
+   "UiHint": null,
+   "UncountableWords": null,
+   "UseAsyncStoredProcedureCalls": true,
+   "UseBoolPropertiesWithoutDefaultSql": false,
+   "UseDatabaseNames": false,
+   "UseDatabaseNamesForRoutines": true,
+   "UseDateOnlyTimeOnly": true,
+   "UseDbContextSplitting": true,
+   "UseDecimalDataAnnotationForSprocResult": true,
+   "UseFluentApiOnly": true,
+   "UseHandleBars": false,
+   "UseHierarchyId": false,
+   "UseInflector": true,
+   "UseInternalAccessModifiersForSprocsAndFunctions": false,
+   "UseLegacyPluralizer": false,
+   "UseManyToManyEntity": false,
+   "UseNoDefaultConstructor": false,
+   "UseNoNavigations": true,
+   "UseNoObjectFilter": false,
+   "UseNodaTime": false,
+   "UseNullableReferences": false,
+   "UsePrefixNavigationNaming": false,
+   "UseSchemaFolders": false,
+   "UseSchemaNamespaces": false,
+   "UseSpatial": false,
+   "UseT4": false,
+   "UseT4Split": false,
+   "UseTypedTvpParameters": true
+}

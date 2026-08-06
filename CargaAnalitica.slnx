@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Api/">
+    <Project Path="AnalisisVentas.Api/CargaAnalitica.Api.csproj" />
+  </Folder>
+  <Folder Name="/Data/">
+    <Project Path="CargaAnalitica.Data/CargaAnalitica.Data.csproj" />
+  </Folder>
+  <Folder Name="/Proccess/">
+    <Project Path="CargaAnalitica.Service/CargaAnalitica.Service.csproj" />
+  </Folder>
+</Solution>
