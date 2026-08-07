@@ -14,9 +14,9 @@ public partial class DimCliente
 
     public string Pais { get; set; }
 
-    public string Region { get; set; }
-
     public string Ciudad { get; set; }
 
     public string TipoCliente { get; set; }
+
+    public int FuenteKey { get; set; }
 }

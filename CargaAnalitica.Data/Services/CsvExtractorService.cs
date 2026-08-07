@@ -63,7 +63,6 @@ namespace CargaAnalitica.Service.Services
         {
             if (!File.Exists(filePath))
             {
-                // Ahora el Log te imprimirá la ruta ABSOLUTA exacta que falló, permitiéndo ver de verdad dónde lo busca .NET
                 _logger.LogWarning("Archivo CSV no encontrado en la ruta especificada: {Path}", filePath);
                 return new List<T>();
             }

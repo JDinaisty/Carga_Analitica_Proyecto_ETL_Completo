@@ -2,13 +2,13 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace CargaAnalitica.Data.Context.Configurations
+namespace CargaAnalitica.Data.ContextAnalitic.Configurations
 {
     public partial class DimClienteConfiguration : IEntityTypeConfiguration<DimCliente>
     {
         public void Configure(EntityTypeBuilder<DimCliente> entity)
         {
-            entity.HasKey(e => e.ClienteKey).HasName("PK__DimClien__E0D03928F4CAE393");
+            entity.HasKey(e => e.ClienteKey).HasName("PK__DimClien__E0D039286390A72D");
 
             entity.ToTable("DimCliente");
 
@@ -28,10 +28,6 @@ namespace CargaAnalitica.Data.Context.Configurations
                 .HasMaxLength(100)
                 .IsUnicode(false);
             entity.Property(e => e.Pais)
-                .IsRequired()
-                .HasMaxLength(100)
-                .IsUnicode(false);
-            entity.Property(e => e.Region)
                 .IsRequired()
                 .HasMaxLength(100)
                 .IsUnicode(false);

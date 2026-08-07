@@ -1,13 +1,13 @@
 ﻿{
    "CodeGenerationMode": 4,
-   "ContextClassName": "VentasOltpDBContext",
+   "ContextClassName": "VentasOlapDBContext",
    "ContextNamespace": null,
    "FilterSchemas": false,
    "IncludeConnectionString": false,
    "IrregularWords": null,
    "MinimumProductVersion": "2.6.1604",
    "ModelNamespace": "",
-   "OutputContextPath": "Context",
+   "OutputContextPath": "ContextAnalitic",
    "OutputPath": "Entities",
    "PluralRules": null,
    "PreserveCasingWithRegex": true,
@@ -19,68 +19,28 @@
    "T4TemplatePath": null,
    "Tables": [
       {
-         "Name": "[dbo].[CATEGORIAS]",
+         "Name": "[dbo].[DimCliente]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[CLIENTES]",
+         "Name": "[dbo].[DimFuenteDatos]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[PRODUCTOS]",
+         "Name": "[dbo].[DimProducto]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[VENTAS]",
+         "Name": "[dbo].[DimTiempo]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[VENTAS_DETALLE]",
+         "Name": "[dbo].[FactVentas]",
          "ObjectType": 0
       },
       {
-         "Name": "[dbo].[VW_AuditoriaConsistenciaTotales]",
+         "Name": "[dbo].[Analytics_Ventas_Globales]",
          "ObjectType": 3
-      },
-      {
-         "Name": "[dbo].[VW_HistorialValorClientes]",
-         "ObjectType": 3
-      },
-      {
-         "Name": "[dbo].[VW_RendimientoProductos]",
-         "ObjectType": 3
-      },
-      {
-         "Name": "[dbo].[VW_ResumenVentasDetallado]",
-         "ObjectType": 3
-      },
-      {
-         "Name": "[dbo].[VW_VentasPorPais]",
-         "ObjectType": 3
-      },
-      {
-         "Name": "[dbo].[sp_ConsultarVentasCliente]",
-         "ObjectType": 1
-      },
-      {
-         "Name": "[dbo].[sp_InsertarVentaCabecera]",
-         "ObjectType": 1
-      },
-      {
-         "Name": "[dbo].[sp_InsertarVentaDetalle]",
-         "ObjectType": 1
-      },
-      {
-         "Name": "[dbo].[sp_RegistrarCategoria]",
-         "ObjectType": 1
-      },
-      {
-         "Name": "[dbo].[sp_RegistrarCliente]",
-         "ObjectType": 1
-      },
-      {
-         "Name": "[dbo].[sp_RegistrarProducto]",
-         "ObjectType": 1
       }
    ],
    "UiHint": null,

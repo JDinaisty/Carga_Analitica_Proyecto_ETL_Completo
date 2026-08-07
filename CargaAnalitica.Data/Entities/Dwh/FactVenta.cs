@@ -12,8 +12,6 @@ public partial class FactVenta
 
     public int ProductoKey { get; set; }
 
-    public int VendedorKey { get; set; }
-
     public int FuenteKey { get; set; }
 
     public string NumeroFactura { get; set; }

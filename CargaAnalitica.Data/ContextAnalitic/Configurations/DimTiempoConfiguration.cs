@@ -2,13 +2,13 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace CargaAnalitica.Data.Context.Configurations
+namespace CargaAnalitica.Data.ContextAnalitic.Configurations
 {
     public partial class DimTiempoConfiguration : IEntityTypeConfiguration<DimTiempo>
     {
         public void Configure(EntityTypeBuilder<DimTiempo> entity)
         {
-            entity.HasKey(e => e.DateKey).HasName("PK__DimTiemp__40DF45E31896C53F");
+            entity.HasKey(e => e.DateKey).HasName("PK__DimTiemp__40DF45E3B9BBD9ED");
 
             entity.ToTable("DimTiempo");
 

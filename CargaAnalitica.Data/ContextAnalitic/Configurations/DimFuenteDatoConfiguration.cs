@@ -2,13 +2,13 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace CargaAnalitica.Data.Context.Configurations
+namespace CargaAnalitica.Data.ContextAnalitic.Configurations
 {
     public partial class DimFuenteDatoConfiguration : IEntityTypeConfiguration<DimFuenteDato>
     {
         public void Configure(EntityTypeBuilder<DimFuenteDato> entity)
         {
-            entity.HasKey(e => e.FuenteKey).HasName("PK__DimFuent__6C83FD2289BB554E");
+            entity.HasKey(e => e.FuenteKey).HasName("PK__DimFuent__6C83FD22EFEE8518");
 
             entity.Property(e => e.EstadoCarga)
                 .IsRequired()

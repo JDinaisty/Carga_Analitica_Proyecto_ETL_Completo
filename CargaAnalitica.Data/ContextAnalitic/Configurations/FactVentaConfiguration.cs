@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace CargaAnalitica.Data.Context.Configurations
+namespace CargaAnalitica.Data.ContextAnalitic.Configurations
 {
     public partial class FactVentaConfiguration : IEntityTypeConfiguration<FactVenta>
     {

@@ -2,13 +2,13 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace CargaAnalitica.Data.Context.Configurations
+namespace CargaAnalitica.Data.ContextAnalitic.Configurations
 {
     public partial class DimProductoConfiguration : IEntityTypeConfiguration<DimProducto>
     {
         public void Configure(EntityTypeBuilder<DimProducto> entity)
         {
-            entity.HasKey(e => e.ProductoKey).HasName("PK__DimProdu__902B831144DD7C2C");
+            entity.HasKey(e => e.ProductoKey).HasName("PK__DimProdu__902B8311B1EDC4D0");
 
             entity.ToTable("DimProducto");
 

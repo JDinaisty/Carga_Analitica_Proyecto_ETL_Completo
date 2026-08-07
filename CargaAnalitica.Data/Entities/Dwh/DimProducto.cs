@@ -13,4 +13,6 @@ public partial class DimProducto
     public string Categoria { get; set; }
 
     public decimal PrecioCatalogo { get; set; }
+
+    public int FuenteKey { get; set; }
 }

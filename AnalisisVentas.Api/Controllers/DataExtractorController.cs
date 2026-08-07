@@ -30,6 +30,8 @@ namespace CargaAnalitica.Api.Controllers
                 {
                     Id = c.ClienteId,
                     NombreCompleto = $"{c.Nombre} {c.Apellido}".Trim(),
+                    Pais = c.Pais,
+                    Ciudad = c.Ciudad,
                     Email = c.Email,
                     UltimaActualizacion = DateTime.UtcNow.ToString("O")
                 })
@@ -50,16 +52,20 @@ namespace CargaAnalitica.Api.Controllers
         {
             _logger.LogInformation("Recibida petición para extraer productos.");
 
-            var productos = await _db.Productos
-                .AsNoTracking()
-                .Select(p => new ProductoApiDto
-                {
-                    Id = p.ProductoId,
-                    Nombre = p.Nombre,
-                    PrecioActual = p.PrecioBase,
-                    StockDisponible = p.StockActual
-                })
-                .ToListAsync(ct);
+            var productos = await (from p in _db.Productos.AsNoTracking()
+                                   join c in _db.Categorias.AsNoTracking()
+                                   on p.CategoriaId equals c.CategoriaId into leftJoin
+                                   from c in leftJoin.DefaultIfEmpty() // LEFT JOIN por seguridad
+                                   select new ProductoApiDto
+                                   {
+                                       Id = p.ProductoId,
+                                       Nombre = p.Nombre,
+                                       Categoria = c != null ? c.NombreCategoria : "Sin Categoría",
+                                       PrecioActual = p.PrecioBase,
+                                       
+                                       StockDisponible = p.StockActual
+                                   })
+                                   .ToListAsync(ct);
 
             if (!productos.Any())
             {
