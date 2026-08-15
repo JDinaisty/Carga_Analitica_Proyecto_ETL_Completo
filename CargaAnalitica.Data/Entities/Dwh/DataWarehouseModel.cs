@@ -1,4 +1,5 @@
 ﻿using CargaAnalitica.Data.Entities;
+using CargaAnalitica.Data.Entities.Dwh;
 
 namespace CargaAnalitica.Models
 {
@@ -10,6 +11,6 @@ namespace CargaAnalitica.Models
         public List<DimCliente> Clientes { get; set; } = new();
         public List<DimProducto> Productos { get; set; } = new();
         public List<DimFuenteDato> Fuentes { get; set; } = new();
-        public List<FactVenta> HechosVentas { get; set; } = new();
+        public List<FactVentaStagingDto> HechosVentasStaging { get; set; } = new();
     }
 }

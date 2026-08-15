@@ -10,16 +10,8 @@ namespace CargaAnalitica.Data.ContextAnalitic.Configurations
         {
             entity.HasKey(e => e.IdFactVenta).IsClustered(false);
 
-            entity.Property(e => e.CostoTotal).HasColumnType("decimal(18, 2)");
-            entity.Property(e => e.CostoUnitarioEfectivo).HasColumnType("decimal(18, 2)");
             entity.Property(e => e.IngresoBruto).HasColumnType("decimal(18, 2)");
             entity.Property(e => e.IngresoNeto).HasColumnType("decimal(18, 2)");
-            entity.Property(e => e.MetodoPago)
-                .IsRequired()
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.MontoDescuento).HasColumnType("decimal(18, 2)");
-            entity.Property(e => e.MontoImpuesto).HasColumnType("decimal(18, 2)");
             entity.Property(e => e.NumeroFactura)
                 .IsRequired()
                 .HasMaxLength(50)

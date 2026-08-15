@@ -1,9 +1,12 @@
 ﻿using CargaAnalitica.Data.ContextAnalitic;
 using CargaAnalitica.Data.Entities;
+using CargaAnalitica.Data.Entities.Dwh;
 using CargaAnalitica.Data.Interfaces.Repository;
 using CargaAnalitica.Models.Responses;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using System.Data;
 
 namespace CargaAnalitica.Repositories
 {
@@ -11,11 +14,13 @@ namespace CargaAnalitica.Repositories
     {
         private readonly VentasOlapDBContext _context;
         private readonly ILogger<AnalyticsRepository> _logger;
+        private readonly string _connectionString;
 
         public AnalyticsRepository(VentasOlapDBContext context, ILogger<AnalyticsRepository> logger)
         {
             _context = context;
             _logger = logger;
+            _connectionString = _context.Database.GetDbConnection().ConnectionString;
         }
 
         public async Task<EtlResponse<bool>> UpsertDimClientesAsync(List<DimCliente> clientes, CancellationToken ct)
@@ -107,6 +112,82 @@ namespace CargaAnalitica.Repositories
                 _logger.LogError(ex, "Error al insertar en DimFuenteDatos. Asegúrate de tener permisos para IDENTITY_INSERT.");
                 return EtlResponse<bool>.Fail("Error de BD Analítica (FuenteDatos)", ex.Message);
             }
+        }
+
+        public async Task<EtlResponse<bool>> LoadFactVentasAsync(IEnumerable<FactVentaStagingDto> factVentas, CancellationToken ct)
+        {
+            if (factVentas == null || !factVentas.Any())
+            {
+                _logger.LogInformation("No hay registros de hechos para procesar.");
+                return EtlResponse<bool>.Ok(true, "0 filas para procesar");
+            }
+
+            try
+            {
+                DataTable data = ObtenerDataTableFact(factVentas);
+
+                using (SqlConnection connection = new SqlConnection(_connectionString))
+                {
+                    await connection.OpenAsync(ct);
+
+                    using (SqlCommand command = new SqlCommand("dbo.sp_CargarFactVentas_Incremental", connection))
+                    {
+                        command.CommandType = CommandType.StoredProcedure;
+                        command.CommandTimeout = 300;
+
+                        SqlParameter tvp = command.Parameters.AddWithValue("@DatosStaging", data);
+                        tvp.SqlDbType = SqlDbType.Structured;
+                        tvp.TypeName = "dbo.UDT_StagingVentas";
+
+                        var result = await command.ExecuteScalarAsync(ct);
+
+                        int filasInsertadas = result != null && result != DBNull.Value
+                            ? Convert.ToInt32(result)
+                            : 0;
+
+                        _logger.LogInformation("Procedimiento ejecutado. Filas nuevas insertadas: {Count}", filasInsertadas);
+                    }
+                }
+
+                return EtlResponse<bool>.Ok(true, "Carga de FactVentas completada exitosamente.");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error crítico al cargar FactVentas usando el Procedure.");
+                return EtlResponse<bool>.Fail("Error en Carga de Hechos", ex.Message);
+            }
+        }
+
+        private DataTable ObtenerDataTableFact(IEnumerable<FactVentaStagingDto> factVentas)
+        {
+            DataTable table = new DataTable("UDT_StagingVentas");
+
+            table.Columns.Add("Fecha", typeof(DateTime));
+            table.Columns.Add("IdClienteOrigen", typeof(string));
+            table.Columns.Add("IdProductoOrigen", typeof(string));
+            table.Columns.Add("IdFuenteOrigen", typeof(string));
+            table.Columns.Add("NumeroFactura", typeof(string));
+            table.Columns.Add("Cantidad", typeof(int));
+            table.Columns.Add("PrecioUnitarioEfectivo", typeof(decimal));
+            table.Columns.Add("IngresoBruto", typeof(decimal));
+            table.Columns.Add("IngresoNeto", typeof(decimal));
+
+            foreach (var fv in factVentas)
+            {
+                table.Rows.Add(
+                    fv.Fecha,
+                    fv.IdClienteOrigen,
+                    fv.IdProductoOrigen,
+                    fv.IdFuenteOrigen,
+                    fv.NumeroFactura,
+                    fv.Cantidad,
+                    fv.PrecioUnitarioEfectivo,
+                    fv.IngresoBruto,
+                    fv.IngresoNeto
+                );
+            }
+
+            return table;
         }
     }
 }

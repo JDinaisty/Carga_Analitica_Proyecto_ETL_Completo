@@ -20,17 +20,7 @@ public partial class FactVenta
 
     public decimal PrecioUnitarioEfectivo { get; set; }
 
-    public decimal CostoUnitarioEfectivo { get; set; }
-
     public decimal IngresoBruto { get; set; }
 
-    public decimal CostoTotal { get; set; }
-
-    public decimal MontoDescuento { get; set; }
-
     public decimal IngresoNeto { get; set; }
-
-    public decimal MontoImpuesto { get; set; }
-
-    public string MetodoPago { get; set; }
 }

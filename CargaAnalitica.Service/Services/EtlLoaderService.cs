@@ -22,7 +22,7 @@ namespace CargaAnalitica.Service.Services
 
             try
             {
-                // CARGAR PRIMERO LAS FUENTES DE DATOS
+                // 1. CARGAR PRIMERO LAS FUENTES DE DATOS (Tabla Padre)
                 if (dwModel.Fuentes.Any())
                 {
                     _logger.LogInformation("Cargando DimFuenteDatos...");
@@ -34,7 +34,7 @@ namespace CargaAnalitica.Service.Services
                     }
                 }
 
-                // CARGAR DIMENSIONES DEPENDIENTES
+                // 2. CARGAR DIMENSIONES DEPENDIENTES (Tablas Hijas)
                 if (dwModel.Clientes.Any())
                 {
                     _logger.LogInformation("Cargando DimCliente...");
@@ -50,7 +50,20 @@ namespace CargaAnalitica.Service.Services
                 }
 
                 _logger.LogInformation("Fase de CARGA de Dimensiones finalizada exitosamente.");
-                return EtlResponse<bool>.Ok(true, "Carga de dimensiones exitosa.");
+
+                // 3. CARGAR TABLA DE HECHOS (Al final, cuando las llaves están listas)
+                if (dwModel.HechosVentasStaging.Any())
+                {
+                    _logger.LogInformation("Cargando FactVentas mediante Stored Procedure...");
+                    var resFact = await _repository.LoadFactVentasAsync(dwModel.HechosVentasStaging, ct);
+                    if (!resFact.Success)
+                    {
+                        _logger.LogError("Error al cargar la tabla de hechos: {Error}", resFact.ErrorDetails);
+                        return EtlResponse<bool>.Fail("Error en Carga de Hechos", resFact.ErrorDetails);
+                    }
+                }
+
+                return EtlResponse<bool>.Ok(true, "Carga del DW exitosa.");
             }
             catch (Exception ex)
             {
